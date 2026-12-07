@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#315efb">
+<title>SpeakUp — تعلّم الإنجليزية</title>
+<style>
+:root{--bg:#f3f6ff;--card:#fff;--ink:#17233d;--muted:#69758d;--blue:#315efb;--blue2:#2448cb;--line:#e5eaf5;--green:#13845e;--red:#c34d4d;--gold:#b87912}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#edf2ff,#f9fbff 60%,#eaf8f3);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}header{padding:25px 16px 16px;text-align:center}.logo{color:var(--blue);font-weight:bold;letter-spacing:2px;font-size:13px}h1{font-size:clamp(27px,5vw,39px);margin:10px 0 6px}header p{color:var(--muted);margin:0}.wrap{max-width:1050px;margin:auto;padding:12px 16px 45px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.profile{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--muted);padding:11px 15px;border-radius:13px;font-weight:bold;cursor:pointer}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px #233c7510;margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-weight:bold;margin:0 0 7px}.field select,.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff;color:var(--ink)}textarea{min-height:115px;resize:vertical;line-height:1.8}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:12px;padding:11px 15px;background:#edf1ff;color:var(--blue);font-weight:bold;cursor:pointer}button.primary{background:var(--blue);color:white}button.primary:hover{background:var(--blue2)}button:disabled{opacity:.55;cursor:wait}.out{padding:15px;border:1px solid var(--line);border-radius:13px;background:#f7f9ff;min-height:70px;white-space:pre-wrap;line-height:1.8;font-size:17px}.muted,.hint{color:var(--muted);font-size:13px;line-height:1.8}.status{min-height:22px;margin-top:9px;font-size:13px;color:var(--green);line-height:1.6}.hidden{display:none!important}.tag{display:inline-block;background:#eaf8f2;color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f7f9ff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.stat b{font-size:24px;color:var(--blue);display:block}.bar{height:9px;background:#e9edf7;border-radius:20px;overflow:hidden}.bar span{height:100%;display:block;background:var(--blue);width:0}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:4px}.word{font-size:20px;color:var(--blue);font-weight:bold}.choice{display:block;text-align:right;width:100%;margin:7px 0;background:#f7f9ff;border:1px solid var(--line);color:var(--ink)}.choice.selected{border-color:var(--blue);background:#edf1ff}.feedback{padding:12px;border-radius:12px;background:#f2f8f5;color:var(--green);margin-top:10px}.danger{color:var(--red)}.levelgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.level{border:1px solid var(--line);padding:13px;border-radius:13px;background:#fff;text-align:center}.level.active{border:2px solid var(--blue);background:#f2f5ff}.level b{display:block;font-size:20px;color:var(--blue)}footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.panel{padding:15px}.levelgrid{grid-template-columns:repeat(2,1fr)}}
+
+.video-hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#172b67,#315efb 62%,#6d8cff);color:#fff;padding:20px;min-height:230px}
+.video-hero:before,.video-hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff18;animation:floaty 7s ease-in-out infinite}
+.video-hero:before{width:170px;height:170px;left:-35px;top:-55px}.video-hero:after{width:110px;height:110px;right:38%;bottom:-65px;animation-delay:-3s}
+@keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.08)}}
+.hero-content{position:relative;z-index:1;max-width:570px}.hero-kicker{font-size:12px;opacity:.8;letter-spacing:1px}.hero-title{font-size:27px;font-weight:bold;margin:9px 0}.hero-sub{line-height:1.8;opacity:.9}
+.lesson-scene{position:relative;min-height:210px;border-radius:17px;background:linear-gradient(150deg,#eef3ff,#f9fbff);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:15px 0;padding:18px}
+.scene-card{background:#fff;border:1px solid #e4eaff;box-shadow:0 12px 30px #23427c16;border-radius:18px;padding:20px 26px;text-align:center;animation:popin .55s ease;max-width:90%;position:relative;z-index:1}
+@keyframes popin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.scene-emoji{font-size:42px;margin-bottom:7px}.scene-en{font-size:clamp(22px,4vw,31px);font-weight:bold;color:var(--blue);direction:ltr}.scene-ar{font-size:16px;margin-top:8px;color:var(--muted)}
+.scene-orb{position:absolute;border-radius:50%;opacity:.55;animation:floaty 5s ease-in-out infinite}.scene-orb.one{width:65px;height:65px;background:#cdd9ff;left:9%;top:20%}.scene-orb.two{width:38px;height:38px;background:#bdeedc;right:12%;bottom:17%;animation-delay:-2s}
+.lesson-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lesson-progress{height:8px;background:#e9edf7;border-radius:20px;overflow:hidden;margin:12px 0}.lesson-progress span{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#101828}.video-note{background:#f4f7ff;border:1px solid var(--line);padding:12px;border-radius:12px;color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:600px){.video-hero{min-height:210px}.scene-card{padding:16px}.lesson-scene{min-height:190px}}
+
+
+.book-drop{border:2px dashed #b9c8f5;border-radius:16px;padding:22px;text-align:center;background:#f8faff}
+.book-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:9px 0;background:#fff}
+.lesson-card{border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;background:#fff}
+.lesson-card.done{border-color:#a8dfc8;background:#f5fcf8}
+.lesson-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lesson-content{white-space:pre-wrap;line-height:2;background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:15px;max-height:300px;overflow:auto}
+.task-box{background:#f5f7ff;border:1px solid var(--line);padding:14px;border-radius:13px;margin-top:12px}
+.timer-face{font-size:clamp(38px,8vw,64px);font-weight:bold;letter-spacing:2px;color:var(--blue);text-align:center;padding:14px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:650px){.tool-grid{grid-template-columns:1fr}}
+
+</style></head>
+<body>
+<header><div class="logo">SPEAKUP • ENGLISH EVERY DAY</div><h1>طوّر إنجليزيتك خطوة بخطوة</h1><p>ترجمة صوتية، نطق، محادثة، قواعد، اختبارات ومتابعة تقدمك.</p></header>
+<main class="wrap">
+<div class="top"><div class="profile">👋 أهلاً بك في <b>SpeakUp</b> <span class="tag" id="levelBadge">A1 مبتدئ</span></div><div class="profile">🔥 أيام التعلّم: <b id="streak">0</b>　⭐ النقاط: <b id="points">0</b></div></div>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="translate">الترجمة الصوتية</button><button class="tab" data-page="speak">النطق والمحادثة</button><button class="tab" data-page="vocab">المفردات</button><button class="tab" data-page="grammar">القواعد</button><button class="tab" data-page="quiz">اختبار المستوى</button><button class="tab" data-page="video">الفيديو التعليمي</button><button class="tab" data-page="library">كتبي</button><button class="tab" data-page="curriculum">منهجي</button><button class="tab" data-page="studytools">أدوات المذاكرة</button><button class="tab" data-page="progress">تقدمي</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>لوحة التعلّم</h2><div class="stats"><div class="stat"><b id="learned">0</b><span class="muted">كلمات تعلّمتها</span></div><div class="stat"><b id="doneLessons">0</b><span class="muted">دروس مكتملة</span></div><div class="stat"><b id="quizBest">—</b><span class="muted">أفضل اختبار</span></div></div><h3>هدفك اليومي</h3><p class="muted">اجمع 20 نقطة يوميًا من التمارين.</p><div class="bar"><span id="dailyBar"></span></div><p class="muted" id="dailyText">0 من 20 نقطة</p></div>
+<div class="panel"><h2>ابدأ من هنا</h2><div class="item"><div><b>1. اختبر مستواك</b><small>اكتشف نقطة البداية المناسبة لك.</small></div><button onclick="go('quiz')">ابدأ</button></div><div class="item"><div><b>2. احفظ كلمات جديدة</b><small>مع النطق والمعنى ومثال.</small></div><button onclick="go('vocab')">تعلّم</button></div><div class="item"><div><b>3. تدرّب على التحدث</b><small>استمع وكرر الجمل الإنجليزية.</small></div><button onclick="go('speak')">تحدث</button></div></div>
+<div class="panel"><h3>مستويات اللغة الإنجليزية</h3><div class="levelgrid"><div class="level active" data-level="A1"><b>A1</b>مبتدئ</div><div class="level" data-level="A2"><b>A2</b>أساسي</div><div class="level" data-level="B1"><b>B1</b>متوسط</div><div class="level" data-level="B2"><b>B2</b>فوق المتوسط</div><div class="level" data-level="C1"><b>C1</b>متقدم</div><div class="level" data-level="C2"><b>C2</b>إتقان</div></div><p class="hint">يُحدّد الاختبار مستوى مبدئيًا فقط، وليس شهادة رسمية.</p></div>
+</section>
+<section id="translate" class="page hidden">
+<div class="panel"><h2>الترجمة بالصوت أو الكتابة</h2><div class="grid"><div class="field"><label>لغة النص</label><select id="from"><option value="ar">العربية</option><option value="en">الإنجليزية</option><option value="fr">الفرنسية</option><option value="es">الإسبانية</option><option value="de">الألمانية</option></select></div><div class="field"><label>الترجمة إلى</label><select id="to"><option value="en">الإنجليزية</option><option value="ar">العربية</option><option value="fr">الفرنسية</option><option value="es">الإسبانية</option><option value="de">الألمانية</option></select></div></div><div class="field" style="margin-top:13px"><label>اكتب أو أمْلِ النص</label><textarea id="source" placeholder="اكتب جملة أو اضغط على الميكروفون..."></textarea></div><div class="actions"><button class="primary" id="mic">🎙️ تفعيل الميكروفون والتحدث</button><button class="primary" id="translateBtn">ترجم الآن</button><button id="clear">مسح</button></div><div class="status" id="translateStatus" aria-live="polite"></div><h3>الترجمة</h3><div class="out" id="result">ستظهر الترجمة هنا.</div><div class="actions"><button id="speakSrc">🔊 سماع النص</button><button id="speakRes">🔊 سماع الترجمة</button><button id="copy">نسخ</button></div><p class="hint">الترجمة تستخدم خدمة عبر الإنترنت؛ راجع المعنى في سياق الجملة.</p></div>
+<div class="panel"><h3>حل مشكلة إذن الميكروفون</h3><p class="hint">1) افتح الموقع من رابط يبدأ بـ <b>https://</b> أو من localhost، وليس كملف HTML مباشر من مدير الملفات. 2) في Chrome اضغط رمز إعدادات الموقع بجوار العنوان ثم الأذونات ← الميكروفون ← سماح. 3) تأكد أن إذن الميكروفون مفعّل لتطبيق Chrome من إعدادات الهاتف ← التطبيقات ← Chrome ← الأذونات. 4) أغلق الصفحة وافتحها مجددًا.</p><button id="checkMic">فحص إذن الميكروفون</button><div class="status" id="micStatus"></div></div>
+</section>
+<section id="speak" class="page hidden">
+<div class="panel"><h2>تدريب التحدث والنطق</h2><p class="muted">اختر جملة، استمع إليها، ثم تحدث بالإنجليزية. سيعرض المتصفح ما التقطه من كلامك لتقارنه بالجملة.</p><div class="out" id="prompt" style="font-size:22px">Hello! How are you today?</div><p id="meaning" class="muted">مرحبًا! كيف حالك اليوم؟</p><div class="actions"><button class="primary" id="hearPrompt">🔊 استمع للنطق</button><button id="answerMic">🎙️ تحدث وقيّم محاولتك</button><button id="nextPrompt">جملة أخرى</button></div><div class="status" id="speakStatus"></div><h3>ما التقطه الميكروفون</h3><div class="out" id="heard">لم تبدأ التدريب بعد.</div><p class="hint">ملاحظة: التقييم هنا تقريبي بمقارنة النص المتعرّف عليه، وليس تحليلًا دقيقًا لمخارج الحروف.</p></div>
+<div class="panel"><h3>تحدّي المحادثة</h3><p>أجب بصوتك أو كتابةً عن السؤال التالي:</p><div class="out" id="conversationQ">What do you usually do in the morning?</div><textarea id="conversationA" placeholder="I usually wake up at..."></textarea><div class="actions"><button class="primary" id="conversationMic">🎙️ أجب بالصوت</button><button id="showExample">عرض مثال للإجابة</button></div><div id="example" class="feedback hidden">I usually wake up early, have breakfast, and get ready for my day.</div></div>
+</section>
+<section id="vocab" class="page hidden"><div class="panel"><h2>المفردات اليومية</h2><p class="muted">استمع للكلمة، اقرأ المثال، ثم اضغط «عرفتها» لإضافتها إلى حصيلتك.</p><div id="words"></div><div class="actions"><button id="shuffleWords">كلمات أخرى</button></div></div></section>
+<section id="grammar" class="page hidden"><div class="panel"><h2>قواعد أساسية</h2><div class="item"><div><b>Present Simple — المضارع البسيط</b><small>I play football. / He plays football.</small><small>نستخدمه للعادات والحقائق. نضيف s للفعل مع he / she / it.</small></div><button onclick="lessonDone('present')">أتممت</button></div><div class="item"><div><b>Present Continuous — المضارع المستمر</b><small>I am studying now.</small><small>am / is / are + verb-ing لحدث يحدث الآن.</small></div><button onclick="lessonDone('continuous')">أتممت</button></div><div class="item"><div><b>Past Simple — الماضي البسيط</b><small>We visited our uncle yesterday.</small><small>لحدث انتهى في الماضي. الأفعال المنتظمة غالبًا تنتهي بـ ed.</small></div><button onclick="lessonDone('past')">أتممت</button></div><div class="item"><div><b>Future with will — المستقبل</b><small>I will call you tomorrow.</small><small>will + المصدر للتعبير عن المستقبل.</small></div><button onclick="lessonDone('future')">أتممت</button></div><div class="item"><div><b>Articles — أدوات النكرة والتعريف</b><small>a book / an apple / the sun</small><small>a قبل صوت ساكن، an قبل صوت متحرك، و the لشيء محدد.</small></div><button onclick="lessonDone('articles')">أتممت</button></div></div><div class="panel"><h3>اختبر فهمك للقواعد</h3><p>She ___ to school every day.</p><button class="choice" onclick="grammarAnswer(this,false)">go</button><button class="choice" onclick="grammarAnswer(this,true)">goes</button><button class="choice" onclick="grammarAnswer(this,false)">going</button><div id="grammarFeedback" class="status"></div></div></section>
+<section id="quiz" class="page hidden"><div class="panel"><h2>اختبار تحديد المستوى</h2><p class="muted">أجب عن الأسئلة العشرة، ثم اعرف المستوى التقريبي.</p><div class="bar"><span id="quizBar"></span></div><p id="quizCount" class="muted">السؤال 1 من 10</p><h3 id="quizQuestion"></h3><div id="quizOptions"></div><div class="status" id="quizFeedback"></div><div class="actions"><button class="primary" id="quizNext" disabled>التالي</button><button id="restartQuiz">إعادة الاختبار</button></div><div id="quizResult" class="feedback hidden"></div></div></section>
+
+<section id="video" class="page hidden">
+ <div class="video-hero">
+  <div class="hero-content">
+   <div class="hero-kicker">SPEAKUP VIDEO CLASS • LESSON 01</div>
+   <div class="hero-title">English from Zero</div>
+   <div class="hero-sub">ابدأ الإنجليزية من الصفر مع مشاهد Motion Graphics متحركة، نطق صوتي، ترجمة عربية، ثم شاهد فيديوهات تعليمية إضافية.</div>
+   <span class="tag">A1 • Beginner</span>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>🎬 الدرس التفاعلي: أول كلماتك الإنجليزية</h2>
+  <p class="muted">شاهد المشهد، استمع إلى النطق، واقرأ المعنى بالعربية. استخدم التالي للتنقل بين أجزاء الدرس.</p>
+  <div class="lesson-progress"><span id="videoProgress"></span></div>
+  <div class="muted" id="videoStep">الجزء 1 من 5</div>
+  <div class="lesson-scene">
+   <div class="scene-orb one"></div><div class="scene-orb two"></div>
+   <div class="scene-card" id="sceneCard">
+    <div class="scene-emoji" id="sceneEmoji">👋</div>
+    <div class="scene-en" id="sceneEnglish">Hello!</div>
+    <div class="scene-ar" id="sceneArabic">مرحبًا!</div>
+   </div>
+  </div>
+  <div class="lesson-controls">
+   <button class="primary" id="sceneSpeak">🔊 استمع للنطق</button>
+   <button id="scenePrev">السابق</button>
+   <button class="primary" id="sceneNext">التالي ←</button>
+  </div>
+  <div class="status" id="sceneStatus"></div>
+ </div>
+ <div class="panel">
+  <h2>🧠 اختبر ما تعلمته</h2>
+  <p id="videoQuizQuestion">ما معنى كلمة “Good morning”؟</p>
+  <div id="videoQuizOptions">
+   <button class="choice" data-correct="false">مساء الخير</button>
+   <button class="choice" data-correct="true">صباح الخير</button>
+   <button class="choice" data-correct="false">إلى اللقاء</button>
+  </div>
+  <div class="status" id="videoQuizFeedback"></div>
+ </div>
+ <div class="panel">
+  <h2>▶️ فيديوهات إضافية من YouTube</h2>
+  <p class="muted">يمكنك مشاهدة شروحات للمبتدئين من YouTube داخل الموقع. اختر فيديو تعليميًا مناسبًا، ثم ضع رابطه هنا لتشغيله.</p>
+  <a href="https://www.youtube.com/results?search_query=English+for+beginners+lesson+1+alphabet+greetings" target="_blank" rel="noopener" style="color:#315efb;font-weight:bold">ابحث عن فيديوهات تعلم الإنجليزية من الصفر على YouTube ↗</a>
+  <div class="field" style="margin-top:14px">
+   <label for="youtubeUrl">الصق رابط فيديو YouTube</label>
+   <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+  </div>
+  <div class="actions"><button class="primary" id="loadYoutube">تشغيل الفيديو</button><button id="clearYoutube">مسح الفيديو</button></div>
+  <div class="status" id="youtubeStatus"></div>
+  <div id="youtubePlayerWrap" class="hidden" style="margin-top:12px">
+   <iframe id="youtubePlayer" class="video-frame" title="فيديو تعليمي من YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-note" style="margin-top:12px">ملاحظة: فيديوهات YouTube تُعرض من مصدرها وقد تختلف جودتها أو توفرها حسب إعدادات صاحب الفيديو والمنطقة. لا يتم تحميل الفيديو أو تخزينه داخل SpeakUp.</div>
+ </div>
+</section>
+
+
+<section id="library" class="page hidden">
+ <div class="panel">
+  <h2>📚 مكتبتي المدرسية</h2>
+  <p class="muted">أضف كتابك أو مذكرتك، وسيستخرج SpeakUp النص ويقسمه إلى وحدات قصيرة لتذاكرها درسًا بدرس.</p>
+  <div class="book-drop">
+   <div style="font-size:38px">📖</div>
+   <b>أضف كتابًا أو مذكرة</b>
+   <p class="muted">الملفات المدعومة: PDF وDOCX وTXT. يُفضّل أن يكون PDF نصيًا وليس صورًا ممسوحة ضوئيًا.</p>
+   <input id="bookFile" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+   <div class="actions" style="justify-content:center"><button class="primary" id="importBook">إضافة الكتاب إلى مكتبتي</button></div>
+   <div class="status" id="bookStatus" aria-live="polite"></div>
+  </div>
+  <div class="video-note" style="margin-top:12px">خصوصية: تتم معالجة الملف داخل المتصفح باستخدام مكتبات قراءة الملفات. تُحفظ بيانات المنهج والتقدم محليًا في متصفحك على هذا الجهاز. لا ترفع كتبًا لا تملك حق استخدامها.</div>
+ </div>
+ <div class="panel">
+  <h3>كتبي المضافة</h3>
+  <div id="bookList"><p class="muted">لم تضف كتبًا بعد.</p></div>
+ </div>
+</section>
+<section id="curriculum" class="page hidden">
+ <div class="panel">
+  <h2>🎯 منهجي — تعلم درسًا بدرس</h2>
+  <p class="muted">اختر كتابًا من مكتبتك، ثم اتبع الدروس والمهام بالترتيب. أكمل مهمة كل درس لتسجيل تقدّمك وكسب النقاط.</p>
+  <div class="field"><label for="courseBookSelect">الكتاب الدراسي</label><select id="courseBookSelect"><option value="">أضف كتابًا أولًا</option></select></div>
+  <div id="courseSummary" class="status"></div>
+  <div id="lessonList"><p class="muted">أضف كتابًا من قسم «كتبي» لإنشاء منهجك.</p></div>
+ </div>
+ <div class="panel hidden" id="lessonStudy">
+  <div class="lesson-head"><h3 id="lessonTitle">الدرس</h3><span class="tag" id="lessonNumber"></span></div>
+  <div class="lesson-content" id="lessonText"></div>
+  <div class="task-box">
+   <b>المهمة 1: الاسترجاع النشط</b>
+   <p class="muted">أغلق الكتاب أو ابتعد عن النص، واكتب أهم ما تتذكره بكلماتك.</p>
+   <textarea id="recallAnswer" placeholder="اكتب ما تتذكره من الدرس..."></textarea>
+   <b style="display:block;margin-top:12px">المهمة 2: اشرح كأنك المعلّم (تقنية فاينمان)</b>
+   <p class="muted">اشرح الفكرة لشخص أصغر منك بلغة بسيطة، وحدد النقطة التي لم تفهمها بعد.</p>
+   <textarea id="feynmanAnswer" placeholder="شرح مبسط للدرس..."></textarea>
+   <div class="actions"><button class="primary" id="completeLesson">إكمال المهمة والدرس</button><button id="closeLesson">إغلاق الدرس</button></div>
+   <div class="status" id="lessonStatus"></div>
+  </div>
+ </div>
+</section>
+<section id="studytools" class="page hidden">
+ <div class="panel">
+  <h2>⏱️ مؤقّت بومودورو</h2>
+  <p class="muted">ذاكر بتركيز ثم خذ استراحة. الإعداد الافتراضي 25 دقيقة مذاكرة و5 دقائق راحة.</p>
+  <div class="timer-face" id="timerFace">25:00</div>
+  <div class="bar"><span id="timerBar"></span></div>
+  <div class="grid" style="margin-top:12px">
+   <div class="field"><label>مدة التركيز بالدقائق</label><input id="focusMinutes" type="number" min="1" max="90" value="25"></div>
+   <div class="field"><label>مدة الاستراحة بالدقائق</label><input id="breakMinutes" type="number" min="1" max="30" value="5"></div>
+  </div>
+  <div class="actions"><button class="primary" id="timerStart">ابدأ</button><button id="timerPause">إيقاف مؤقت</button><button id="timerReset">إعادة ضبط</button><button id="timerSwitch">ابدأ الاستراحة</button></div>
+  <div class="status" id="timerStatus">ابدأ جلسة تركيز واحدة. بعد انتهاء الوقت خذ استراحة قصيرة.</div>
+  <h3>سجل جلسات التركيز</h3><div id="sessionHistory" class="out">لم تُسجّل جلسات بعد.</div>
+ </div>
+ <div class="tool-grid">
+  <div class="panel">
+   <h3>🧠 تقنية Mnemonic</h3>
+   <p class="muted">حوّل المعلومة إلى اختصار أو صورة ذهنية أو جملة يسهل تذكرها.</p>
+   <div class="field"><label>الكلمات أو النقاط التي تريد حفظها</label><textarea id="mnemonicInput" placeholder="اكتب قائمة كلمات أو نقاط، كل واحدة في سطر..."></textarea></div>
+   <button class="primary" id="makeMnemonic">اصنع تذكرة ذهنية</button>
+   <div class="out" id="mnemonicOutput" style="margin-top:10px">ستظهر هنا وسيلة التذكر المقترحة.</div>
+  </div>
+  <div class="panel">
+   <h3>🗣️ تقنية فاينمان</h3>
+   <p class="muted">اختر مفهومًا، اشرحه ببساطة، ثم ارجع إلى الكتاب لسد الثغرات.</p>
+   <div class="field"><label>ما المفهوم الذي تدرسه؟</label><input id="feynmanTopic" placeholder="مثال: البناء الضوئي"></div>
+   <div class="field" style="margin-top:10px"><label>اشرحه كأنك تشرحه لطفل</label><textarea id="feynmanText" placeholder="استخدم كلمات بسيطة ومثالًا من الحياة..."></textarea></div>
+   <button class="primary" id="saveFeynman">احفظ شرحي</button><div class="status" id="feynmanStatus"></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>📌 طرق مذاكرة فعّالة أخرى</h3>
+  <div class="item"><div><b>الاسترجاع النشط Active Recall</b><small>اختبر ذاكرتك دون النظر إلى الكتاب، ثم راجع الإجابة.</small></div><span class="tag">تذكّر</span></div>
+  <div class="item"><div><b>التكرار المتباعد Spaced Repetition</b><small>راجع المعلومة بعد يوم، ثم عدة أيام، ثم أسبوع.</small></div><span class="tag">مراجعة</span></div>
+  <div class="item"><div><b>التداخل Interleaving</b><small>بدّل بين موضوعات أو أنواع مسائل مترابطة بدل تكرار نوع واحد طويلًا.</small></div><span class="tag">تنويع</span></div>
+  <div class="item"><div><b>التلخيص بأسلوبك</b><small>اكتب الفكرة الأساسية بكلماتك، ولا تنسخ الصفحة كما هي.</small></div><span class="tag">فهم</span></div>
+ </div>
+
+ <div class="panel">
+  <h2>🗂️ ملاحظاتك وبطاقات المراجعة</h2>
+  <div class="grid"><div class="field"><label>عنوان الملاحظة</label><input id="noteTitle" placeholder="مثال: قوانين الحركة"></div><div class="field"><label>موعد المراجعة الأولى</label><input id="noteDate" type="date"></div></div>
+  <div class="field" style="margin-top:10px"><label>الملاحظة أو السؤال والإجابة</label><textarea id="noteBody" placeholder="اكتب ملخصك أو سؤالًا وإجابته..."></textarea></div>
+  <div class="actions"><button class="primary" id="saveNote">حفظ الملاحظة</button><button id="makeCards">حوّل الملاحظة إلى بطاقات</button></div><div id="noteStatus" class="status"></div><div id="savedNotes"></div>
+  <h3>🧠 مراجعات مستحقة اليوم</h3><div id="dueReviews" class="out">لا توجد مراجعات بعد.</div>
+  <div class="actions"><button class="primary" id="reviewNext">ابدأ مراجعة البطاقات</button><button id="showAnswer" disabled>إظهار الإجابة</button><button id="gradeEasy" disabled>سهل — بعد 7 أيام</button><button id="gradeHard" disabled>صعب — غدًا</button></div><div id="reviewCard" class="out">أضف بطاقات لتبدأ المراجعة.</div>
+ </div>
+ <div class="panel">
+  <h2>📚 أدوات الكتاب المتقدمة</h2><p class="muted">أنشئ ملخصًا أوليًا وبطاقات وأسئلة تدريبية من الدرس المفتوح. راجع النتائج بنفسك؛ فهي توليد آلي وليست شرحًا مضمونًا.</p>
+  <div class="actions"><button class="primary" id="generateFromLesson">إنشاء ملخص وبطاقات وأسئلة من الدرس المفتوح</button><button id="exportBackup">تصدير نسخة احتياطية</button><label class="tab" for="importBackup">استيراد نسخة احتياطية</label><input id="importBackup" type="file" accept="application/json" class="hidden"></div><div id="generatedStudy" class="out">افتح درسًا من «منهجي» ثم اضغط إنشاء.</div>
+  <div class="field" style="margin-top:12px"><label>OCR: قراءة نص من صورة كتاب</label><input id="ocrImage" type="file" accept="image/*"></div><div class="actions"><button id="runOCR">اقرأ النص من الصورة</button></div><div id="ocrStatus" class="status"></div><div id="ocrOutput" class="out">اختر صورة واضحة. تتطلب الأداة اتصالًا بالإنترنت لأول تحميل.</div>
+  <div class="field" style="margin-top:12px"><label>استيراد كتاب EPUB</label><input id="epubFile" type="file" accept=".epub,application/epub+zip"></div><div class="actions"><button id="importEpub">إضافة كتاب EPUB</button></div><div id="epubStatus" class="status"></div>
+ </div>
+</section>
+
+<section id="progress" class="page hidden"><div class="panel"><h2>تقدّمك</h2><div class="stats"><div class="stat"><b id="pPoints">0</b><span class="muted">النقاط</span></div><div class="stat"><b id="pWords">0</b><span class="muted">الكلمات</span></div><div class="stat"><b id="pLessons">0</b><span class="muted">الدروس</span></div></div><h3>هدف اليوم</h3><div class="bar"><span id="progressBar"></span></div><p class="muted" id="progressText"></p><button id="resetProgress" class="danger">إعادة ضبط التقدم</button></div></section>
+<footer>SpeakUp — أداة تعليمية مستقلة. تُحفظ الكتب والملاحظات محليًا، وبعض الأدوات تحتاج إلى الإنترنت.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), langCode={ar:'ar-SA',en:'en-US',fr:'fr-FR',es:'es-ES',de:'de-DE'};
+const defaultState={points:0,words:[],lessons:[],best:null,level:'A1',day:'',streak:0,daily:0,books:[],completedLessons:[],notes:[],reviews:{},sessions:[],flashcards:[]};
+let state={...defaultState};try{state={...defaultState,...JSON.parse(localStorage.getItem('speakup_state')||'{}')}}catch(e){}
+let db=null;
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}let r=indexedDB.open('SpeakUpDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('data'))r.result.createObjectStore('data')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function dbGet(k){return new Promise(resolve=>{if(!db)return resolve(null);let r=db.transaction('data').objectStore('data').get(k);r.onsuccess=()=>resolve(r.result??null);r.onerror=()=>resolve(null)})}
+function dbSet(k,v){if(!db)return;try{db.transaction('data','readwrite').objectStore('data').put(v,k)}catch(e){}}
+async function initStorage(){try{db=await openDB();if(db){let b=await dbGet('books');if(b)state.books=b;else dbSet('books',state.books||[]);for(let k of ['notes','reviews','sessions','flashcards']){let v=await dbGet(k);if(v)state[k]=v}}}catch(e){console.warn(e)}renderBooks();renderCourseOptions();renderStats();renderSavedNotes();renderDueReviews()}
+function save(){let copy={...state};for(let k of ['books','notes','reviews','sessions','flashcards'])delete copy[k];try{localStorage.setItem('speakup_state',JSON.stringify(copy))}catch(e){}for(let k of ['books','notes','reviews','sessions','flashcards'])dbSet(k,state[k]||[]);renderStats()}
+function today(){return new Date().toISOString().slice(0,10)}
+function addPoints(n){if(state.day!==today()){state.day=today();state.daily=0}state.points+=n;state.daily+=n;save()}
+function renderStats(){if(state.day!==today()){state.day=today();state.daily=0} $('points').textContent=state.points;$('streak').textContent=state.streak;$('learned').textContent=state.words.length;$('doneLessons').textContent=state.lessons.length;$('quizBest').textContent=state.best===null?'—':state.best+'/10';$('pPoints').textContent=state.points;$('pWords').textContent=state.words.length;$('pLessons').textContent=state.lessons.length;$('dailyBar').style.width=Math.min(100,state.daily/20*100)+'%';$('progressBar').style.width=Math.min(100,state.daily/20*100)+'%';$('dailyText').textContent=state.daily+' من 20 نقطة';$('progressText').textContent=state.daily+' من 20 نقطة اليوم';$('levelBadge').textContent=state.level+' '+({A1:'مبتدئ',A2:'أساسي',B1:'متوسط',B2:'فوق المتوسط',C1:'متقدم',C2:'إتقان'}[state.level]||'');document.querySelectorAll('.level').forEach(x=>x.classList.toggle('active',x.dataset.level===state.level))}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==page));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='progress'||page==='home')renderStats()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('.level').forEach(x=>x.onclick=()=>{state.level=x.dataset.level;save()});
+function speak(t,l){if(!t)return;if(!('speechSynthesis'in window)){alert('القراءة الصوتية غير مدعومة في هذا المتصفح.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=langCode[l]||l;speechSynthesis.speak(u)}
+function getRecognition(lang,onText,onError){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){onError('التعرّف على الصوت غير مدعوم هنا. استخدم Google Chrome على اتصال آمن HTTPS.');return}let r=new SR();r.lang=lang;r.interimResults=false;r.maxAlternatives=1;r.onresult=e=>onText(e.results[0][0].transcript);r.onerror=e=>onError('تعذّر التعرف على الصوت ('+e.error+'). '+(e.error==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون.':''));r.onend=()=>{};try{r.start()}catch(e){onError('لم يبدأ الميكروفون. تحقق من الإذن وحاول مجددًا.')}}
+$('mic').onclick=async()=>{const st=$('translateStatus');if(!window.isSecureContext){st.innerHTML='<span class="danger">هذه الصفحة ليست في سياق آمن. افتحها من رابط HTTPS أو localhost؛ فتح ملف HTML مباشرة يمنع بعض المتصفحات من استخدام الميكروفون.</span>';return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(t=>t.stop());st.textContent='تم السماح بالميكروفون. تحدث الآن...';getRecognition(langCode[$('from').value],t=>{$('source').value=t;st.textContent='تم التقاط كلامك.'},e=>st.textContent=e)}catch(e){st.innerHTML='<span class="danger">لم يُسمح بالميكروفون. اضغط رمز إعدادات الموقع بجوار عنوان الصفحة ← الأذونات ← الميكروفون ← سماح. وتأكد من إذن Chrome في إعدادات الهاتف.</span>'}};
+$('checkMic').onclick=async()=>{let s=$('micStatus');if(!window.isSecureContext){s.innerHTML='<span class="danger">السياق غير آمن: افتح الموقع عبر HTTPS أو localhost، وليس file://.</span>';return}if(!navigator.mediaDevices?.getUserMedia){s.textContent='المتصفح لا يتيح واجهة الميكروفون.';return}try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(t=>t.stop());s.textContent='الميكروفون يعمل والإذن متاح.'}catch(e){s.innerHTML='<span class="danger">لم يُمنح الإذن: '+e.name+'. راجع أذونات الموقع وأذونات تطبيق Chrome في إعدادات الهاتف.</span>'}};
+$('translateBtn').onclick=async()=>{let text=$('source').value.trim(),from=$('from').value,to=$('to').value;if(!text){$('translateStatus').textContent='اكتب النص أو تحدث أولًا.';return}if(from===to){$('result').textContent=text;return}$('translateBtn').disabled=true;$('translateStatus').textContent='جارٍ الترجمة...';try{let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to);let d=await r.json();if(d.responseStatus!==200)throw Error();$('result').textContent=d.responseData.translatedText;$('translateStatus').textContent='اكتملت الترجمة.';addPoints(2)}catch(e){$('translateStatus').textContent='تعذرت الترجمة. تحقق من الإنترنت وحاول مرة أخرى.'}finally{$('translateBtn').disabled=false}};
+$('clear').onclick=()=>{$('source').value='';$('result').textContent='ستظهر الترجمة هنا.';$('translateStatus').textContent=''};
+$('speakSrc').onclick=()=>speak($('source').value,$('from').value);$('speakRes').onclick=()=>speak($('result').textContent,$('to').value);$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').textContent);$('translateStatus').textContent='تم النسخ.'}catch(e){$('translateStatus').textContent='ميزة النسخ غير متاحة؛ انسخ النص يدويًا.'}};
+const prompts=[['Hello! How are you today?','مرحبًا! كيف حالك اليوم؟'],['I want to improve my English.','أريد تحسين لغتي الإنجليزية.'],['Could you speak more slowly, please?','هل يمكنك التحدث ببطء أكثر من فضلك؟'],['I practice English every day.','أتدرب على الإنجليزية كل يوم.'],['What does this word mean?','ماذا تعني هذه الكلمة؟'],['I enjoy learning new things.','أستمتع بتعلّم أشياء جديدة.'],['My favorite subject is science.','مادتي المفضلة هي العلوم.'],['I would like a glass of water.','أود كوبًا من الماء.']];
+let pi=0;function showPrompt(){$('prompt').textContent=prompts[pi][0];$('meaning').textContent=prompts[pi][1];$('heard').textContent='لم تبدأ التدريب بعد.'}
+$('hearPrompt').onclick=()=>speak(prompts[pi][0],'en');$('nextPrompt').onclick=()=>{pi=(pi+1)%prompts.length;showPrompt();$('speakStatus').textContent='استمع ثم كرر الجملة.'};
+$('answerMic').onclick=()=>{if(!window.isSecureContext){$('speakStatus').textContent='افتح الموقع عبر HTTPS أو localhost لتفعيل الميكروفون.';return}getRecognition('en-US',t=>{ $('heard').textContent=t;let norm=x=>x.toLowerCase().replace(/[^\w\s]/g,'').trim();let exact=norm(t)===norm(prompts[pi][0]);$('speakStatus').textContent=exact?'ممتاز! النص المسموع يطابق الجملة. أحسنت!':'محاولة جيدة. قارن ما قلته بالجملة وحاول مرة أخرى.';addPoints(3)},e=>$('speakStatus').textContent=e)};
+$('conversationMic').onclick=()=>{if(!window.isSecureContext){$('speakStatus').textContent='افتح الموقع عبر HTTPS أو localhost لتفعيل الميكروفون.';return}getRecognition('en-US',t=>{$('conversationA').value=t;addPoints(2)},e=>$('speakStatus').textContent=e)};
+$('showExample').onclick=()=>$('example').classList.toggle('hidden');
+const vocab=[['Improve','يُحسّن','I want to improve my English.'],['Confident','واثق','She feels confident.'],['Practice','يتدرّب / تدريب','Practice makes progress.'],['Opportunity','فرصة','This is a good opportunity.'],['Conversation','محادثة','We had a short conversation.'],['Although','على الرغم من','Although it was late, I studied.'],['Achieve','يحقق','You can achieve your goals.'],['Usually','عادةً','I usually walk to school.'],['Careful','حذر','Be careful when you cross the road.'],['Explain','يشرح','Can you explain this lesson?'],['Discover','يكتشف','I want to discover new places.'],['Decision','قرار','It was a difficult decision.']];
+let wi=0;function renderWords(){let list=vocab.slice(wi,wi+5);if(list.length<5)list=list.concat(vocab.slice(0,5-list.length));$('words').innerHTML=list.map(([en,ar,ex])=>`<div class="item"><div><b class="word">${en}</b><small>${ar}</small><small><i>${ex}</i></small></div><div><button onclick="speak('${en}','en')">🔊</button><button onclick="markWord('${en}')">${state.words.includes(en)?'✓ محفوظة':'عرفتها'}</button></div></div>`).join('')}
+window.markWord=w=>{if(!state.words.includes(w)){state.words.push(w);addPoints(2)}renderWords()};$('shuffleWords').onclick=()=>{wi=(wi+5)%vocab.length;renderWords()};
+window.lessonDone=id=>{if(!state.lessons.includes(id)){state.lessons.push(id);addPoints(5);$('grammarFeedback').textContent='أحسنت! أُضيفت 5 نقاط.'}else $('grammarFeedback').textContent='هذا الدرس مكتمل بالفعل.'};
+window.grammarAnswer=(el,ok)=>{$('grammarFeedback').textContent=ok?'إجابة صحيحة! مع She نضيف s للفعل.':'ليست الإجابة الصحيحة. تذكّر: She goes.';if(ok)addPoints(2)};
+const questions=[
+['I ___ a student.',['am','is','are'],0,'A1'],['She ___ coffee every morning.',['drink','drinks','drinking'],1,'A1'],['They ___ playing now.',['is','am','are'],2,'A1'],['Yesterday, we ___ a film.',['watch','watched','watches'],1,'A2'],['There isn’t ___ milk left.',['some','any','many'],1,'A2'],['If it rains, I ___ at home.',['will stay','stayed','staying'],0,'B1'],['I have lived here ___ 2020.',['for','since','from'],1,'B1'],['This is the ___ book I have read.',['better','best','good'],1,'B1'],['Despite ___ tired, he continued.',['be','being','was'],1,'B2'],['Had I known, I ___ earlier.',['would come','would have come','will come'],1,'C1']];
+let qi=0,score=0,selected=null;function drawQuiz(){let q=questions[qi];$('quizCount').textContent='السؤال '+(qi+1)+' من '+questions.length;$('quizBar').style.width=(qi/questions.length*100)+'%';$('quizQuestion').textContent=q[0];$('quizOptions').innerHTML=q[1].map((a,i)=>`<button class="choice" data-i="${i}">${a}</button>`).join('');$('quizFeedback').textContent='';$('quizNext').disabled=true;$('quizResult').classList.add('hidden');$('quizOptions').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(selected!==null)return;selected=Number(b.dataset.i);let ok=selected===q[2];if(ok)score++;$('quizFeedback').textContent=ok?'صحيح!':'الإجابة الصحيحة: '+q[1][q[2]];$('quizOptions').querySelectorAll('button').forEach(x=>{x.disabled=true;if(Number(x.dataset.i)===q[2])x.classList.add('selected')});$('quizNext').disabled=false})}
+function resetQuiz(){qi=0;score=0;selected=null;drawQuiz()}$('restartQuiz').onclick=resetQuiz;$('quizNext').onclick=()=>{qi++;selected=null;if(qi<questions.length)drawQuiz();else{let level=score<=2?'A1':score<=4?'A2':score<=6?'B1':score<=8?'B2':score===9?'C1':'C2';state.level=level;state.best=Math.max(state.best||0,score);addPoints(score*2);$('quizResult').classList.remove('hidden');$('quizResult').textContent='نتيجتك '+score+' من 10 — مستواك التقريبي '+level+'. يمكنك إعادة الاختبار لاحقًا لتحسين نتيجتك.';$('quizBar').style.width='100%';$('quizNext').disabled=true;renderStats()}};resetQuiz();
+$('resetProgress').onclick=()=>{if(confirm('هل تريد مسح كل تقدمك؟')){state={...defaultState};save();renderWords();go('home')}};
+
+const videoScenes=[
+ ['👋','Hello!','مرحبًا!','Hello! My name is Sara.'],
+ ['🌞','Good morning!','صباح الخير!','Good morning, everyone.'],
+ ['😊','How are you?','كيف حالك؟','How are you today?'],
+ ['🙏','Thank you!','شكرًا لك!','Thank you for your help.'],
+ ['🤝','Nice to meet you.','سعيد بلقائك.','Nice to meet you, too.']
+];
+let vsi=0;
+function drawVideoScene(){
+ const s=videoScenes[vsi];
+ $('sceneEmoji').textContent=s[0];$('sceneEnglish').textContent=s[1];$('sceneArabic').textContent=s[2];
+ $('videoStep').textContent='الجزء '+(vsi+1)+' من '+videoScenes.length;
+ $('videoProgress').style.width=((vsi+1)/videoScenes.length*100)+'%';
+ $('sceneCard').style.animation='none';void $('sceneCard').offsetWidth;$('sceneCard').style.animation='popin .55s ease';
+ $('sceneStatus').textContent='';
+}
+$('sceneSpeak').onclick=()=>speak(videoScenes[vsi][3],'en');
+$('scenePrev').onclick=()=>{vsi=Math.max(0,vsi-1);drawVideoScene()};
+$('sceneNext').onclick=()=>{if(vsi<videoScenes.length-1){vsi++;drawVideoScene()}else{$('sceneStatus').textContent='أكملت المشاهد! أحسنت. جرّب الاختبار بالأسفل.';addPoints(5)}};
+$('videoQuizOptions').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ $('videoQuizOptions').querySelectorAll('button').forEach(x=>x.disabled=true);
+ if(b.dataset.correct==='true'){$('videoQuizFeedback').textContent='إجابة صحيحة! ممتاز، حصلت على 3 نقاط.';addPoints(3);b.classList.add('selected')}
+ else{$('videoQuizFeedback').textContent='حاول مرة أخرى في المرة القادمة. الإجابة الصحيحة: صباح الخير.'}
+});
+function youtubeId(value){
+ try{
+  const u=new URL(value);
+  if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];
+  if(u.hostname.endsWith('youtube.com')){
+   if(u.pathname==='/watch')return u.searchParams.get('v');
+   const m=u.pathname.match(/\/(embed|shorts)\/([A-Za-z0-9_-]{6,})/);return m?m[2]:null;
+  }
+ }catch(e){}
+ return null;
+}
+$('loadYoutube').onclick=()=>{
+ const id=youtubeId($('youtubeUrl').value.trim());
+ if(!id){$('youtubeStatus').textContent='الرابط غير واضح. استخدم رابط YouTube عاديًا مثل youtube.com/watch?v=...';return}
+ $('youtubePlayer').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);
+ $('youtubePlayerWrap').classList.remove('hidden');$('youtubeStatus').textContent='تم تجهيز الفيديو. اضغط تشغيل داخل المشغل.';
+};
+$('clearYoutube').onclick=()=>{$('youtubePlayer').src='';$('youtubePlayerWrap').classList.add('hidden');$('youtubeUrl').value='';$('youtubeStatus').textContent=''};
+drawVideoScene();
+
+
+// ===== Book library and lesson-by-lesson curriculum =====
+state.books=state.books||[];
+state.completedLessons=state.completedLessons||[];
+let currentLesson=null;
+function safeText(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeId(){return 'bk_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)}
+function splitIntoLessons(text){
+ let clean=text.replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ let paras=clean.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x.length>35);
+ if(paras.length<2){paras=clean.split(/(?<=[.!؟])\s+/).map(x=>x.trim()).filter(x=>x.length>35)}
+ if(!paras.length)paras=[clean];
+ const groups=[];let chunk='';
+ for(const para of paras){if(chunk.length+para.length>2400&&chunk){groups.push(chunk);chunk=''}chunk+=(chunk?'\n\n':'')+para}
+ if(chunk)groups.push(chunk);
+ return groups.slice(0,40).map((content,i)=>({id:'l'+i,title:'الدرس '+(i+1)+': '+(content.split(/\n/)[0].slice(0,55)||'مراجعة المحتوى'),content}));
+}
+async function loadScript(url){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}
+async function extractBook(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(ext==='txt')return await file.text();
+ if(ext==='pdf'){
+  if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+  const data=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise;let text='';
+  for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),c=await page.getTextContent();text+=c.items.map(x=>x.str).join(' ')+'\n\n'}
+  return text;
+ }
+ if(ext==='docx'){
+  if(!window.mammoth)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');
+  const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return result.value;
+ }
+ throw Error('نوع الملف غير مدعوم.');
+}
+$('importBook').onclick=async()=>{
+ const file=$('bookFile').files[0],status=$('bookStatus');
+ if(!file){status.textContent='اختر ملفًا أولًا.';return}
+ $('importBook').disabled=true;status.textContent='جارٍ قراءة الكتاب واستخراج النص...';
+ try{
+  const text=await extractBook(file);
+  if(!text.trim())throw Error('لم نعثر على نص. ربما يكون الملف مصورًا ويحتاج إلى OCR.');
+  const limited=text.slice(0,180000);
+  const book={id:makeId(),name:file.name,created:new Date().toISOString(),text:limited,lessons:splitIntoLessons(limited)};
+  state.books.push(book);save();renderBooks();renderCourseOptions();
+  status.textContent='تمت إضافة الكتاب وإنشاء '+book.lessons.length+' درسًا. افتح قسم «منهجي» للبدء.';
+  $('bookFile').value='';
+ }catch(e){status.textContent='تعذرت إضافة الملف: '+e.message+'. تأكد من اتصال الإنترنت لقراءة PDF وDOCX.'}
+ finally{$('importBook').disabled=false}
+};
+function renderBooks(){
+ const root=$('bookList');if(!state.books.length){root.innerHTML='<p class="muted">لم تضف كتبًا بعد.</p>';return}
+ root.innerHTML=state.books.map(b=>`<div class="book-card"><div class="lesson-head"><div><b>📘 ${safeText(b.name)}</b><small class="muted" style="display:block">${b.lessons.length} درسًا • ${Math.round(b.text.length/1000)} ألف حرف تقريبًا</small></div><button data-openbook="${b.id}">افتح المنهج</button></div></div>`).join('');
+ root.querySelectorAll('[data-openbook]').forEach(btn=>btn.onclick=()=>{renderCourseOptions();$('courseBookSelect').value=btn.dataset.openbook;go('curriculum');renderLessons()});
+}
+function renderCourseOptions(){
+ const sel=$('courseBookSelect'),old=sel.value;sel.innerHTML='<option value="">اختر كتابًا</option>'+state.books.map(b=>`<option value="${b.id}">${safeText(b.name)}</option>`).join('');
+ if(state.books.some(b=>b.id===old))sel.value=old;else if(state.books.length)sel.value=state.books[0].id;
+}
+$('courseBookSelect').onchange=renderLessons;
+function renderLessons(){
+ const id=$('courseBookSelect').value,book=state.books.find(b=>b.id===id);
+ const root=$('lessonList');$('lessonStudy').classList.add('hidden');
+ if(!book){root.innerHTML='<p class="muted">اختر كتابًا أو أضف كتابًا من قسم «كتبي».</p>';$('courseSummary').textContent='';return}
+ const done=book.lessons.filter(l=>state.completedLessons.includes(book.id+':'+l.id)).length;
+ $('courseSummary').textContent='إنجازك: '+done+' من '+book.lessons.length+' درسًا';
+ root.innerHTML=book.lessons.map((l,i)=>{let isDone=state.completedLessons.includes(book.id+':'+l.id);let unlocked=i===0||state.completedLessons.includes(book.id+':'+book.lessons[i-1].id);return `<div class="lesson-card ${isDone?'done':''}"><div class="lesson-head"><div><b>${safeText(l.title)}</b><small class="muted" style="display:block">${Math.min(10,Math.max(2,Math.ceil(l.content.length/350)))} دقائق تقريبًا</small></div><span class="tag">${isDone?'مكتمل ✓':unlocked?'متاح':'أكمل الدرس السابق أولًا'}</span></div><div class="actions"><button class="primary" data-lesson="${l.id}" ${unlocked?'':'disabled'}>${isDone?'مراجعة الدرس':'ابدأ الدرس'}</button></div></div>`}).join('');
+ root.querySelectorAll('[data-lesson]').forEach(btn=>btn.onclick=()=>openLesson(book,btn.dataset.lesson));
+}
+function openLesson(book,id){
+ const lesson=book.lessons.find(l=>l.id===id);if(!lesson)return;
+ currentLesson={bookId:book.id,lessonId:id};$('lessonTitle').textContent=lesson.title;$('lessonNumber').textContent='من كتاب: '+book.name;$('lessonText').textContent=lesson.content;
+ $('recallAnswer').value='';$('feynmanAnswer').value='';$('lessonStatus').textContent='';$('lessonStudy').classList.remove('hidden');$('lessonStudy').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('closeLesson').onclick=()=>$('lessonStudy').classList.add('hidden');
+$('completeLesson').onclick=()=>{
+ if(!currentLesson)return;
+ const recall=$('recallAnswer').value.trim(),explain=$('feynmanAnswer').value.trim();
+ if(recall.length<20||explain.length<20){$('lessonStatus').textContent='أكمل المهمتين بإجابات من كلماتك (20 حرفًا على الأقل لكل إجابة) قبل إنهاء الدرس.';return}
+ const key=currentLesson.bookId+':'+currentLesson.lessonId;
+ if(!state.completedLessons.includes(key)){state.completedLessons.push(key);addPoints(10)}state.reviews[key]={due:Date.now()+86400000,interval:1,lessonTitle:$('lessonTitle').textContent};save();
+ $('lessonStatus').textContent='أحسنت! اكتمل الدرس وحصلت على 10 نقاط. راجع الدرس لاحقًا لتثبيت المعلومات.';
+ renderLessons();
+};
+// ===== Pomodoro timer =====
+let timer=null,timerRemaining=25*60,timerTotal=25*60,timerMode='focus';
+function timerDisplay(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;$('timerFace').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('timerBar').style.width=(timerTotal?100*(timerTotal-timerRemaining)/timerTotal:0)+'%'}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function setupTimer(mode){stopTimer();timerMode=mode;let mins=Number(mode==='focus'?$('focusMinutes').value:$('breakMinutes').value);mins=Math.max(1,Math.min(mode==='focus'?90:30,mins||1));timerTotal=mins*60;timerRemaining=timerTotal;$('timerStatus').textContent=mode==='focus'?'وقت التركيز. أبعد المشتتات وابدأ.':'وقت الاستراحة. تحرك واشرب الماء.';timerDisplay()}
+$('timerStart').onclick=()=>{if(timer)return;timer=setInterval(()=>{timerRemaining--;timerDisplay();if(timerRemaining<=0){stopTimer();$('timerStatus').textContent=timerMode==='focus'?'انتهت جلسة التركيز! خذ استراحة قصيرة.':'انتهت الاستراحة. أنت جاهز لجلسة جديدة.';if(timerMode==='focus'){state.sessions.push({date:today(),minutes:Math.round(timerTotal/60),at:Date.now()});addPoints(5);renderDueReviews();}if('Notification'in window&&Notification.permission==='granted')new Notification('SpeakUp',{body:$('timerStatus').textContent});} },1000);$('timerStatus').textContent='المؤقت يعمل. بالتوفيق!'};
+$('timerPause').onclick=()=>{stopTimer();$('timerStatus').textContent='تم إيقاف المؤقت مؤقتًا.'};
+$('timerReset').onclick=()=>setupTimer(timerMode);
+$('timerSwitch').onclick=()=>setupTimer(timerMode==='focus'?'break':'focus');
+$('focusMinutes').onchange=()=>{if(timerMode==='focus')setupTimer('focus')};$('breakMinutes').onchange=()=>{if(timerMode==='break')setupTimer('break')};
+timerDisplay();
+// ===== Mnemonic helper and Feynman notes =====
+$('makeMnemonic').onclick=()=>{
+ const items=$('mnemonicInput').value.split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);
+ if(items.length<2){$('mnemonicOutput').textContent='أدخل نقطتين أو أكثر، كل نقطة في سطر، لصنع اختصار أو جملة تذكّر.';return}
+ const initials=items.map(x=>x[0]).join(' • ');
+ $('mnemonicOutput').textContent='مفاتيح التذكّر: '+initials+'\n\n'+items.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nاقتراح: تخيّل صورة أو قصة قصيرة تربط هذه النقاط بالترتيب، وغطِّ القائمة وحاول استرجاعها من الاختصار.';
+ addPoints(1);
+};
+$('saveFeynman').onclick=()=>{
+ const topic=$('feynmanTopic').value.trim(),explain=$('feynmanText').value.trim();
+ if(!topic||explain.length<20){$('feynmanStatus').textContent='اكتب اسم المفهوم وشرحًا من كلماتك لا يقل عن 20 حرفًا.';return}
+ state.notes.push({id:'note_'+Date.now(),title:topic,body:explain,date:today()});save();renderSavedNotes();$('feynmanStatus').textContent='تم حفظ شرحك في مكتبتك ويمكنك الرجوع إليه لاحقًا.';addPoints(2);
+};
+
+function renderSavedNotes(){let root=$('savedNotes');if(!root)return;root.innerHTML=(state.notes||[]).slice().reverse().map(n=>`<div class="book-card"><b>${safeText(n.title)}</b><p>${safeText(n.body).slice(0,350)}</p><small class="muted">${safeText(n.date||'')}</small><button data-del-note="${n.id}">حذف</button></div>`).join('')||'<p class="muted">لا توجد ملاحظات محفوظة.</p>';root.querySelectorAll('[data-del-note]').forEach(b=>b.onclick=()=>{state.notes=state.notes.filter(n=>n.id!==b.dataset.delNote);save();renderSavedNotes()})}
+function dueCards(){return (state.flashcards||[]).filter(c=>(c.due||0)<=Date.now())}
+function renderDueReviews(){let el=$('dueReviews');if(el)el.textContent='بطاقات مستحقة: '+dueCards().length+' — الإجمالي: '+(state.flashcards||[]).length;let h=$('sessionHistory');if(h)h.textContent=(state.sessions||[]).slice(-7).reverse().map(x=>`${x.date} — ${x.minutes} دقيقة تركيز`).join('\\n')||'لم تُسجّل جلسات بعد.'}
+$('saveNote')?.addEventListener('click',()=>{let title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||body.length<5){$('noteStatus').textContent='اكتب عنوانًا ومحتوى للملاحظة.';return}state.notes.push({id:'n'+Date.now(),title,body,date:$('noteDate').value||today()});save();renderSavedNotes();$('noteStatus').textContent='حُفظت الملاحظة على جهازك.';$('noteTitle').value='';$('noteBody').value=''});
+$('makeCards')?.addEventListener('click',()=>{let title=$('noteTitle').value.trim()||'المراجعة',lines=$('noteBody').value.split(/\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length){$('noteStatus').textContent='اكتب نقاطًا، كل نقطة في سطر.';return}lines.forEach((line,i)=>{let parts=line.split(/[=:：؟?]/);state.flashcards.push({id:'fc'+Date.now()+i,q:parts.length>1?parts[0]:`ما الفكرة رقم ${i+1} في ${title}؟`,a:parts.length>1?parts.slice(1).join(':').trim():line,due:Date.now(),interval:0})});save();renderDueReviews();$('noteStatus').textContent='تم إنشاء '+lines.length+' بطاقة.'});
+let activeCard=null;
+$('reviewNext')?.addEventListener('click',()=>{activeCard=dueCards()[0]||null;$('showAnswer').disabled=!activeCard;$('gradeEasy').disabled=true;$('gradeHard').disabled=true;$('reviewCard').textContent=activeCard?'السؤال: '+activeCard.q:'لا توجد بطاقات مستحقة الآن.'});
+$('showAnswer')?.addEventListener('click',()=>{if(!activeCard)return;$('reviewCard').textContent='الإجابة: '+activeCard.a;$('gradeEasy').disabled=false;$('gradeHard').disabled=false});
+function gradeCard(easy){if(!activeCard)return;activeCard.interval=easy?7:1;activeCard.due=Date.now()+activeCard.interval*86400000;save();activeCard=null;$('reviewCard').textContent=easy?'ممتاز، ستعود البطاقة بعد 7 أيام.':'ستراجع البطاقة غدًا.';$('showAnswer').disabled=true;$('gradeEasy').disabled=true;$('gradeHard').disabled=true;renderDueReviews()}
+$('gradeEasy')?.addEventListener('click',()=>gradeCard(true));$('gradeHard')?.addEventListener('click',()=>gradeCard(false));
+$('generateFromLesson')?.addEventListener('click',()=>{if(!currentLesson){$('generatedStudy').textContent='افتح درسًا من قسم منهجي أولًا.';return}let book=state.books.find(b=>b.id===currentLesson.bookId),lesson=book?.lessons.find(l=>l.id===currentLesson.lessonId);if(!lesson)return;let lines=lesson.content.split(/[.!؟\n]/).map(s=>s.trim()).filter(s=>s.length>25),summary=lines.slice(0,5).map((s,i)=>(i+1)+'. '+s).join('\n')||lesson.content.slice(0,900);let cards=lines.slice(0,8).map((s,i)=>({id:'auto'+Date.now()+i,q:'اشرح الفكرة رقم '+(i+1)+' بأسلوبك.',a:s,due:Date.now(),interval:0}));state.flashcards.push(...cards);$('generatedStudy').textContent='ملخص أولي:\n'+summary+'\n\nأضيفت '+cards.length+' بطاقات مراجعة.\n\nأسئلة تدريبية:\n'+lines.slice(0,5).map((s,i)=>'س'+(i+1)+': وضّح هذه الفكرة: '+s).join('\n');save();renderDueReviews()});
+$('exportBackup')?.addEventListener('click',()=>{let blob=new Blob([JSON.stringify({state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SpeakUp-backup.json';a.click();URL.revokeObjectURL(url)});
+$('importBackup')?.addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.state||d;if(!confirm('سيتم استبدال بياناتك الحالية. هل تريد المتابعة؟'))return;state={...defaultState,...s};save();await initStorage();alert('تم استيراد النسخة الاحتياطية.')}catch(err){alert('ملف النسخة الاحتياطية غير صالح.')}e.target.value=''});
+$('runOCR')?.addEventListener('click',async()=>{let f=$('ocrImage').files[0];if(!f){$('ocrStatus').textContent='اختر صورة أولًا.';return}try{$('ocrStatus').textContent='جارٍ تحميل أداة OCR...';if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');let r=await Tesseract.recognize(f,'ara+eng',{logger:m=>{if(m.status)$('ocrStatus').textContent=m.status+' '+Math.round((m.progress||0)*100)+'%'}});$('ocrOutput').textContent=r.data.text;$('ocrStatus').textContent='انتهت القراءة؛ راجع النص وصحح الأخطاء.'}catch(e){$('ocrStatus').textContent='تعذّر تشغيل OCR. تحقق من الإنترنت.'}});
+$('importEpub')?.addEventListener('click',async()=>{let f=$('epubFile').files[0];if(!f){$('epubStatus').textContent='اختر ملف EPUB.';return}try{$('epubStatus').textContent='جارٍ قراءة الكتاب...';if(!window.JSZip)await loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');let z=await JSZip.loadAsync(f),names=Object.keys(z.files).filter(n=>/\.x?html?$/i.test(n)&&!z.files[n].dir).sort(),parts=[];for(let n of names.slice(0,100)){let raw=await z.files[n].async('string'),doc=new DOMParser().parseFromString(raw,'text/html'),t=(doc.body?.innerText||'').trim();if(t.length>100)parts.push(t)}let content=parts.join('\n\n').slice(0,250000);if(!content)throw Error('empty');let book={id:makeId(),name:f.name,created:new Date().toISOString(),text:content,lessons:splitIntoLessons(content)};state.books.push(book);save();renderBooks();renderCourseOptions();$('epubStatus').textContent='تم استيراد الكتاب وإنشاء '+book.lessons.length+' درسًا.'}catch(e){$('epubStatus').textContent='تعذّر قراءة EPUB. تأكد من سلامة الملف.'}});
+
+initStorage();
+renderBooks();renderCourseOptions();
+renderStats();renderWords();showPrompt();
+</script></body></html>
