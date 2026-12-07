@@ -1,0 +1,6 @@
+{
+  "appId": "com.speakup.english",
+  "appName": "SpeakUp",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "speakup-english",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpeakUp - تعلّم الإنجليزية",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor-mlkit/translation": "latest",
+    "@capgo/capacitor-speech-recognition": "latest",
+    "@capacitor-community/text-to-speech": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest",
+    "@capacitor/assets": "latest"
+  }
+}
